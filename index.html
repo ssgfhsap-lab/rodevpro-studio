@@ -137,6 +137,10 @@ h2{font-size:clamp(30px,4.2vw,44px);line-height:1.1;font-weight:800;letter-spaci
 .shot.top img{object-position:top}
 .shot.hero-shot .im{aspect-ratio:1483/745}
 .shot.ui .im{aspect-ratio:1483/745}
+.shot.board .im{aspect-ratio:16/9}
+.sub{margin:52px 0 22px;max-width:700px}
+.sub h3{font-size:28px;line-height:1.2;margin-bottom:6px}
+.sub p{color:var(--muted);font-size:17px}
 @media (max-width:900px){.gal{grid-template-columns:1fr 1fr}.shot.big{grid-row:auto}.shot.big .im{aspect-ratio:1500/1394;flex:none}.shot.big img{position:static}}
 @media (max-width:560px){.gal,.gal.two{grid-template-columns:1fr}.shot.wide,.shot.big{grid-column:auto}.shot.wide .im{aspect-ratio:16/10}.shot.strip .im{aspect-ratio:4/1;min-height:0;flex:none}.shot.strip img{position:static}.shot.eggs .im{aspect-ratio:3/1;min-height:0;flex:none}.shot.eggs img{position:static}}
 
@@ -337,7 +341,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
     <div class="head reveal">
       <span class="k">Interfaces</span>
       <h2>Game UI</h2>
-      <p>Screens from the running game. Stats are an icon and a number with nothing behind them; windows show rewards, bars and one clear button.</p>
+      <p>First, screens from the running game: stats are an icon and a number with nothing behind them, and windows show rewards, bars and one clear button. Below them, design boards for other kinds of games.</p>
     </div>
     <div class="gal two">
       <button class="shot ui reveal" data-cap="HUD and the Rebirth window: what you get, two bars for what you need, one button.">
@@ -355,6 +359,36 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
       <button class="shot fit reveal" data-cap="Leaderboard boards for the lobby (design mock-up with made-up names).">
         <div class="im"><img src="img/g_boards.jpg" alt="Two wooden leaderboard boards: richest and playtime" loading="lazy"></div>
         <div class="t"><h4>Leaderboards</h4><p>Top 10 richest and top 10 playtime — design mock-up of the boards in the lobby.</p></div>
+      </button>
+    </div>
+    <div class="sub reveal">
+      <h3>Design boards</h3>
+      <p>UI designed for other kinds of games, with icons we drew ourselves. These are designs, not screenshots of a live game, and they only use things Roblox UI can do, so each one can be built in Studio.</p>
+    </div>
+    <div class="gal two">
+      <button class="shot board reveal" data-cap="Pet inventory (design board). Rarity colours, ticks on equipped pets, a detail panel and bulk buttons.">
+        <div class="im"><img src="img/u_pets.jpg" alt="Pet inventory window with rarity cards and a detail panel" loading="lazy"></div>
+        <div class="t"><h4>Pet inventory</h4><p>Rarity colours, ticks on equipped pets, a detail panel and bulk buttons.</p></div>
+      </button>
+      <button class="shot board reveal" data-cap="Egg shop (design board). The egg, its price, and the chance of every pet inside.">
+        <div class="im"><img src="img/u_egg.jpg" alt="Egg window showing the egg, its price and the odds of six pets" loading="lazy"></div>
+        <div class="t"><h4>Egg shop</h4><p>The egg, its price, and the chance of every pet inside.</p></div>
+      </button>
+      <button class="shot board reveal" data-cap="Daily rewards (design board). Seven days in a row; today is lifted and the big chest waits at the end.">
+        <div class="im"><img src="img/u_daily.jpg" alt="Daily rewards window with seven day cards" loading="lazy"></div>
+        <div class="t"><h4>Daily rewards</h4><p>Seven days in a row; today is lifted and the big chest waits at the end.</p></div>
+      </button>
+      <button class="shot board reveal" data-cap="Trading (design board). Both sides next to each other, with ready states and one accept button.">
+        <div class="im"><img src="img/u_trade.jpg" alt="Trade window with two players and their offers" loading="lazy"></div>
+        <div class="t"><h4>Trading</h4><p>Both sides next to each other, with ready states and one accept button.</p></div>
+      </button>
+      <button class="shot board reveal" data-cap="Quests (design board). Progress bars, rewards, and a bonus chest for finishing all four.">
+        <div class="im"><img src="img/u_quests.jpg" alt="Quests window with four quests and progress bars" loading="lazy"></div>
+        <div class="t"><h4>Quests</h4><p>Progress bars, rewards, and a bonus chest for finishing all four.</p></div>
+      </button>
+      <button class="shot board reveal" data-cap="Fighting HUD (design board). A plainer style: health, boss bar, skill keys with cooldowns and a combo counter.">
+        <div class="im"><img src="img/u_hud.jpg" alt="Fighting game HUD with health bars, skill bar and combo counter" loading="lazy"></div>
+        <div class="t"><h4>Fighting HUD</h4><p>A plainer style: health, boss bar, skill keys with cooldowns and a combo counter.</p></div>
       </button>
     </div>
   </div>
