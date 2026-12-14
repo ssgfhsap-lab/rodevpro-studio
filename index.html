@@ -3,486 +3,325 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RoDevPro Studio — Roblox games, scripting, 3D models & UI</title>
-<meta name="description" content="RoDevPro Studio builds Roblox games start to finish: Luau scripting, low-poly 3D models, game UI, VFX and maps.">
+<title>RoDevPro Studio - Roblox GUI, models, VFX and scripting</title>
+<meta name="description" content="Roblox developer. GUI, 3D models, VFX and scripting.">
 <meta property="og:title" content="RoDevPro Studio">
-<meta property="og:description" content="Roblox games built start to finish: scripting, 3D models, UI and VFX.">
+<meta property="og:description" content="Roblox developer. GUI, 3D models, VFX and scripting.">
 <meta property="og:image" content="https://ssgfhsap-lab.github.io/rodevpro-studio/img/g_lobby.jpg">
 <meta property="og:url" content="https://ssgfhsap-lab.github.io/rodevpro-studio/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b0e14">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234d8dff'/%3E%3Cstop offset='1' stop-color='%2335d07f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='900' font-size='30' text-anchor='middle' fill='%23081018'%3ERD%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#252525">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%2300a2ff'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='900' font-size='30' text-anchor='middle' fill='%23102030'%3ERD%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#0b0e14; --bg2:#10141d; --card:#151a25; --line:#232a3a; --line2:#34405a;
-  --text:#f2f5fb; --muted:#9aa6bd; --blue:#4d8dff; --green:#35d07f; --gold:#ffcf4a;
-  --r:16px;
-}
+/* Plain on purpose: one column, flat colours (the greys and the blue of Roblox Studio's dark theme), pictures at their own shape. */
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{background:var(--bg);color:var(--text);font:16px/1.6 "Inter",system-ui,sans-serif;overflow-x:hidden}
-img{max-width:100%;display:block}
-a{color:inherit}
+html{scroll-padding-top:74px}
+body{background:#2e2e2e;color:#e4e4e4;font:17px/1.55 "Source Sans 3","Segoe UI",system-ui,sans-serif}
+a{color:#00a2ff}
+img,video{display:block;width:100%;height:auto}
 button{font:inherit;color:inherit}
-h1,h2,h3,h4,.brand,.btn,.stats b{font-family:"Outfit",system-ui,sans-serif}
-.wrap{width:min(1160px,100% - 32px);margin-inline:auto}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
 
-/* nav */
-nav{position:sticky;top:0;z-index:20;background:rgba(11,14,20,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:66px;gap:16px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:18px;white-space:nowrap}
-.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--green));display:grid;place-items:center;color:#081018;font-weight:800;font-size:15px;letter-spacing:-.02em}
-.brand span span{color:var(--blue)}
-nav ul{display:flex;gap:22px;list-style:none}
-nav ul a{text-decoration:none;color:var(--muted);font-size:15px;font-weight:500;transition:color .15s;white-space:nowrap}
-nav ul a:hover{color:var(--text)}
-@media (max-width:900px){
-  nav .wrap{flex-wrap:wrap;row-gap:0}
-  nav ul{order:3;width:100%;overflow-x:auto;gap:18px;padding:2px 0 12px;scrollbar-width:none}
-  nav ul::-webkit-scrollbar{display:none}
-}
+.top{position:sticky;top:0;z-index:10;background:#252525;border-bottom:1px solid #191919}
+.top .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding-top:12px;padding-bottom:12px}
+.name{display:flex;align-items:center;gap:10px;color:#e4e4e4;text-decoration:none;font-weight:800;font-size:19px}
+.rd{width:30px;height:30px;border-radius:4px;background:#00a2ff;color:#102030;font-size:14px;font-weight:800;display:grid;place-items:center}
+.top nav{display:flex;flex-wrap:wrap;gap:2px 22px}
+.top nav a{color:#c4c4c4;text-decoration:none;font-weight:600;padding:3px 0}
+.top nav a:hover{color:#fff;text-decoration:underline}
 
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:12px;font-weight:700;text-decoration:none;border:0;cursor:pointer;
-  background:var(--blue);color:#06101f;transition:transform .12s ease-out,background .15s}
-.btn:hover{transform:translateY(-2px);background:#6ea2ff}
-.btn:active{transform:translateY(1px)}
-.btn.ghost{background:transparent;border:1.5px solid var(--line2);color:var(--text)}
-.btn.ghost:hover{border-color:var(--muted);background:transparent}
+.intro{padding:54px 0 8px}
+h1{font-size:clamp(34px,5.4vw,54px);line-height:1.08;font-weight:800;margin-bottom:14px}
+.intro p{font-size:20px;max-width:58ch}
+.intro p+p{margin-top:8px;color:#b4b4b4}
 
-/* hero */
-.hero{position:relative;padding:88px 0 76px;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:
-  radial-gradient(640px 360px at 80% 20%,rgba(77,141,255,.20),transparent 70%),
-  radial-gradient(520px 320px at 8% 90%,rgba(53,208,127,.12),transparent 70%);pointer-events:none}
-/* a faint grid of studs */
-.hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.07) 2px,transparent 2.5px);background-size:28px 28px;mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
-.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:center}
-.hero .wrap>*{min-width:0}
-.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:6px 12px;border:1px solid var(--line2);border-radius:999px;color:var(--green);background:var(--bg2);margin-bottom:20px}
-.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
-h1{font-size:clamp(36px,5.6vw,64px);line-height:1.04;font-weight:800;letter-spacing:-.02em;margin-bottom:20px}
-h1 em{font-style:normal;background:linear-gradient(90deg,var(--blue),var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:40ch;margin-bottom:28px}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.hero-art{position:relative;aspect-ratio:16/11}
-.hero-art img{position:absolute;width:82%;border-radius:14px;border:1px solid var(--line2);box-shadow:0 24px 60px rgba(0,0,0,.55)}
-.hero-art img:nth-child(1){top:0;right:0;transform:rotate(2.5deg)}
-.hero-art img:nth-child(2){bottom:0;left:0;transform:rotate(-3deg);z-index:2}
-h1,h2{overflow-wrap:anywhere}
-@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero{padding-top:52px}}
-@media (max-width:560px){nav .btn{display:none}}
+section{margin-top:64px;padding-top:26px;border-top:1px solid #454545}
+h2{font-size:34px;line-height:1.15;font-weight:800}
+h2+p{color:#b4b4b4;max-width:66ch;margin-top:4px}
+h3{font-size:20px;font-weight:700;margin:30px 0 12px}
+h2+p+.pics,h2+p+.sys{margin-top:22px}
 
-/* stats */
-.stats{background:var(--bg2);border-block:1px solid var(--line);padding:34px 0}
-.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center}
-.stats b{display:block;font-size:clamp(30px,4vw,44px);font-weight:800;line-height:1.1;color:var(--text)}
-.stats b i{font-style:normal;color:var(--blue)}
-.stats span{color:var(--muted);font-size:14px}
-@media (max-width:600px){.stats .wrap{grid-template-columns:repeat(2,1fr);row-gap:24px}}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:24px 18px;align-items:start}
+.pics .full{grid-column:1/-1}
+.pic{display:block;width:100%;padding:0;border:1px solid #191919;border-radius:4px;overflow:hidden;background:#252525;cursor:zoom-in}
+.pic:hover{border-color:#00a2ff}
+.pic:focus-visible,a:focus-visible,.lb button:focus-visible{outline:2px solid #00a2ff;outline-offset:2px}
+video{border:1px solid #191919;border-radius:4px;background:#000}
+figcaption{margin-top:7px;font-size:15.5px;line-height:1.4;color:#b4b4b4}
 
-section{padding:92px 0}
-.head{margin-bottom:40px;max-width:700px}
-.head .k{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
-h2{font-size:clamp(30px,4.2vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.015em;margin:8px 0 12px}
-.head p{color:var(--muted);font-size:17px}
-.alt{background:var(--bg2)}
+.sys{list-style:none;columns:2;column-gap:44px}
+.sys li{break-inside:avoid;padding:9px 0;border-bottom:1px solid #3d3d3d;color:#b4b4b4}
+.sys b{color:#e4e4e4;font-weight:700}
 
-/* services */
-.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.svc article{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;transition:transform .18s ease-out,border-color .18s}
-.svc article:hover{transform:translateY(-4px);border-color:var(--line2)}
-.ico{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:24px;margin-bottom:16px;background:#1c2433}
-.svc h3{font-size:21px;margin-bottom:8px}
-.svc p{color:var(--muted);font-size:15px;margin-bottom:14px}
-.svc ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
-.svc li{font-size:12.5px;font-weight:500;padding:4px 10px;border-radius:999px;background:#1c2433;color:#c9d3e6}
-@media (max-width:900px){.svc{grid-template-columns:1fr 1fr}}
-@media (max-width:600px){.svc{grid-template-columns:1fr}}
+/* the code sample uses Roblox Studio's own script editor colours */
+.code{margin-top:30px}
+.code pre{background:#252525;border:1px solid #191919;border-radius:4px;padding:14px 16px 14px 0;overflow-x:auto;color:#ccc;
+  font:14px/1.5 Consolas,"Cascadia Mono","Courier New",monospace;counter-reset:n}
+.code i{display:block;font-style:normal;white-space:pre}
+.code i::before{counter-increment:n;content:counter(n);display:inline-block;width:42px;margin-right:16px;text-align:right;color:#707070;user-select:none}
+.k{color:#f86d7c}.s{color:#adf195}.n{color:#ffc600}.c{color:#8e8e8e}.f{color:#84d6f7}.m{color:#fdfbac}
+.code+.pics{margin-top:30px}
 
-/* case study */
-.case{display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:start}
-.case>*{min-width:0}
-.feat{list-style:none;display:grid;gap:10px}
-.feat li{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.feat .i{flex:none;width:34px;height:34px;border-radius:9px;background:#1c2433;display:grid;place-items:center;font-size:18px}
-.feat b{display:block;font-family:"Outfit",sans-serif;font-size:16px;line-height:1.3}
-.feat span{color:var(--muted);font-size:14px;line-height:1.45;display:block}
-.badge{display:inline-block;font-family:"Inter",sans-serif;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:#2a2410;color:var(--gold);border:1px solid #5a4a14;margin-left:10px;vertical-align:middle}
-@media (max-width:900px){.case{grid-template-columns:1fr}}
+#contact p{font-size:20px;color:#e4e4e4;margin-top:8px}
+footer{margin-top:70px;border-top:1px solid #454545;padding:20px 0 34px;color:#999;font-size:15px}
 
-/* picture tiles (click to enlarge) */
-.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.gal.two{grid-template-columns:repeat(2,1fr)}
-.shot{display:flex;flex-direction:column;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:zoom-in;padding:0;
-  transition:transform .18s ease-out,border-color .18s}
-.shot:hover{transform:translateY(-3px);border-color:var(--line2)}
-.shot:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.shot .im{flex:none;aspect-ratio:16/10;background:#0d1118;overflow:hidden}
-.shot.fit .im{background:var(--card)}
-.shot img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease-out}
-.shot.fit img{object-fit:contain}
-.shot:hover img{transform:scale(1.03)}
-.shot .t{padding:13px 16px 15px}
-.shot h4{font-size:17px;line-height:1.3}
-.shot p{color:var(--muted);font-size:14px;line-height:1.45}
-.shot.wide{grid-column:span 2}
-.shot.wide .im{aspect-ratio:16/8}
-.shot.big{grid-column:span 2;grid-row:span 2}
-.shot.grow .im{flex:1;aspect-ratio:auto;min-height:220px;position:relative}
-.shot.grow img{position:absolute;inset:0}
-.shot.top img{object-position:top}
-.shot.hero-shot .im{aspect-ratio:1483/745}
-.shot.ui .im{aspect-ratio:1483/745}
-.shot.board .im{aspect-ratio:16/9}
-.sub{margin:52px 0 22px;max-width:700px}
-.sub h3{font-size:28px;line-height:1.2;margin-bottom:6px}
-.sub p{color:var(--muted);font-size:17px}
-@media (max-width:900px){.gal{grid-template-columns:1fr 1fr}.shot.big{grid-row:auto}.shot.big .im{aspect-ratio:1500/1394;flex:none}.shot.big img{position:static}}
-@media (max-width:560px){.gal,.gal.two{grid-template-columns:1fr}.shot.wide,.shot.big{grid-column:auto}.shot.wide .im{aspect-ratio:16/10}.shot.strip .im{aspect-ratio:4/1;min-height:0;flex:none}.shot.strip img{position:static}.shot.eggs .im{aspect-ratio:3/1;min-height:0;flex:none}.shot.eggs img{position:static}}
-
-/* systems list */
-.proj{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.p{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
-.p .ico{flex:none;margin:0}
-.p h4{font-size:18px;margin-bottom:2px}
-.p p{color:var(--muted);font-size:14.5px}
-.p small{display:inline-block;margin-top:8px;font-size:12px;font-weight:600;color:var(--green)}
-@media (max-width:760px){.proj{grid-template-columns:1fr}}
-
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
-.steps div{border-top:3px solid var(--blue);padding-top:16px}
-.steps div::before{counter-increment:s;content:"0" counter(s);font-family:"Outfit",sans-serif;font-weight:800;color:var(--blue);font-size:22px}
-.steps h4{margin:6px 0 4px;font-size:19px}
-.steps p{color:var(--muted);font-size:15px}
-@media (max-width:800px){.steps{grid-template-columns:1fr 1fr}}
-@media (max-width:480px){.steps{grid-template-columns:1fr}}
-
-/* contact */
-.contact{text-align:center;background:linear-gradient(180deg,var(--bg),#0d1626)}
-.contact h2{font-size:clamp(32px,5vw,54px)}
-.contact p{color:var(--muted);max-width:540px;margin:0 auto 28px;font-size:17px}
-.contact .cta{justify-content:center}
-footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-
-/* enlarged picture */
-.lb{position:fixed;inset:0;z-index:50;background:rgba(5,7,11,.95);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;padding:16px}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px}
 .lb[hidden]{display:none}
-.lb figure{min-width:0;display:grid;justify-items:center;gap:12px}
-.lb figure img{max-width:100%;max-height:calc(100vh - 110px);border-radius:12px;border:1px solid var(--line);background:var(--card)}
-.lb figcaption{color:var(--muted);font-size:15px;text-align:center;max-width:70ch}
-.lb button{background:#1c2433;border:1px solid var(--line2);color:var(--text);width:46px;height:46px;border-radius:50%;font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center}
-.lb button:hover{border-color:var(--muted)}
-.lb .x{position:absolute;top:14px;right:14px}
-@media (max-width:560px){.lb{grid-template-columns:1fr;padding:12px}.lb .pv,.lb .nx{position:absolute;bottom:14px}.lb .pv{left:14px}.lb .nx{right:14px}.lb figure img{max-height:calc(100vh - 170px)}}
+.lb img{width:auto;max-width:100%;max-height:calc(100vh - 130px)}
+.lb p{color:#ccc;font-size:15.5px;text-align:center;margin-top:10px;max-width:80ch}
+.lb div{display:flex;gap:8px;margin-top:12px}
+.lb button{background:#3a3a3a;border:1px solid #5a5a5a;border-radius:4px;padding:7px 16px;cursor:pointer}
+.lb button:hover{background:#474747}
 
-.reveal{opacity:0;transform:translateY(16px);transition:opacity .5s ease-out,transform .5s ease-out}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media (max-width:680px){
+  html{scroll-padding-top:100px}
+  body{font-size:16.5px}
+  .intro{padding-top:36px}
+  .intro p,#contact p{font-size:18px}
+  section{margin-top:48px}
+  h2{font-size:29px}
+  .pics{grid-template-columns:1fr}
+  .sys{columns:1}
+  .code pre{font-size:12.5px}
+  .code i::before{width:30px;margin-right:10px}
+}
 </style>
 </head>
-<body>
+<body id="top">
 
-<nav>
-  <div class="wrap">
-    <a class="brand" href="#top"><span class="logo" aria-hidden="true">RD</span><span>RoDev<span>Pro</span> Studio</span></a>
-    <ul>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#game">Game</a></li>
-      <li><a href="#models">3D models</a></li>
-      <li><a href="#ui">UI</a></li>
-      <li><a href="#systems">Systems</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <a class="btn" href="#contact" style="padding:9px 18px">Start a project</a>
-  </div>
-</nav>
-
-<header class="hero" id="top">
-  <div class="wrap">
-    <div>
-      <span class="tag">Roblox development studio</span>
-      <h1>Roblox games, built <em>start to finish</em>.</h1>
-      <p class="lead">Scripting, 3D models, UI and VFX for Roblox — from an empty baseplate to a game you can play.</p>
-      <div class="cta">
-        <a class="btn" href="#game">See the work</a>
-        <a class="btn ghost" href="#contact">Start a project →</a>
-      </div>
-    </div>
-    <div class="hero-art">
-      <img src="img/g_rebirth.jpg" alt="Game HUD with the Rebirth window open">
-      <img src="img/g_lobby.jpg" alt="Lobby of the Roblox game Throw Spear for Eggs">
-    </div>
+<header class="top">
+  <div class="w">
+    <a class="name" href="#top"><span class="rd" aria-hidden="true">RD</span>RoDevPro Studio</a>
+    <nav>
+      <a href="#gui">GUI</a>
+      <a href="#models">Models</a>
+      <a href="#vfx">VFX</a>
+      <a href="#scripting">Scripting</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </div>
 </header>
 
-<div class="stats">
-  <div class="wrap">
-    <div><b>130<i>+</i></b><span>3D models made</span></div>
-    <div><b>108</b><span>pets in one game</span></div>
-    <div><b>12<i>+</i></b><span>game systems scripted</span></div>
-    <div><b>9</b><span>biomes on one track</span></div>
-  </div>
+<main class="w">
+
+<div class="intro">
+  <h1>I make Roblox games.</h1>
+  <p>GUI, 3D models, VFX and scripting. I'm open for work.</p>
+  <p>Most of the pictures here are from Throw Spear for Eggs, a simulator I'm building. It isn't out yet.</p>
 </div>
 
-<section id="services">
-  <div class="wrap">
-    <div class="head reveal">
-      <span class="k">What we do</span>
-      <h2>Everything a Roblox game needs</h2>
-      <p>One studio for the whole job: the code, the models, the interface and the effects — play-tested in Studio before you get it.</p>
-    </div>
-    <div class="svc">
-      <article class="reveal"><div class="ico">🎮</div><h3>Full games</h3>
-        <p>Simulators and combat games built as a complete loop: train, fight or throw, collect, upgrade, rebirth — with saving and leaderboards.</p>
-        <ul><li>Simulators</li><li>Game loops</li><li>Economy</li></ul></article>
-      <article class="reveal"><div class="ico">⌨️</div><h3>Luau scripting</h3>
-        <p>Clean server and client code: data saving with retries, shops, pets, levels, rebirths, global leaderboards and anti-exploit checks on the server.</p>
-        <ul><li>DataStores</li><li>Remotes</li><li>Server-checked</li></ul></article>
-      <article class="reveal"><div class="ico">🧊</div><h3>3D models</h3>
-        <p>Low-poly, game-ready models from Blender in one consistent style: pets, weapons, props and eggs, with shop icons and real in-game sizes.</p>
-        <ul><li>Blender</li><li>Low poly</li><li>FBX + icons</li></ul></article>
-      <article class="reveal"><div class="ico">🖼️</div><h3>UI design</h3>
-        <p>HUDs, shops, inventories and menus that read at a glance — icons, numbers and bars instead of walls of text. Works on phones too.</p>
-        <ul><li>HUD</li><li>Shops</li><li>Inventories</li></ul></article>
-      <article class="reveal"><div class="ico">✨</div><h3>VFX &amp; animation</h3>
-        <p>Slashes, bursts, trails and camera work, plus animations driven by code: sword combos, walk cycles for pets, a slow wind-up and a fast release.</p>
-        <ul><li>Combat VFX</li><li>Camera</li><li>Pet rigs</li></ul></article>
-      <article class="reveal"><div class="ico">🗺️</div><h3>Maps &amp; lobbies</h3>
-        <p>Lobbies and tracks generated by build scripts, so farms, stalls, signs and boards can be re-arranged in minutes instead of rebuilt by hand.</p>
-        <ul><li>Lobbies</li><li>Build scripts</li><li>Lighting</li></ul></article>
-    </div>
-  </div>
-</section>
+<section id="gui">
+  <h2>GUI work</h2>
+  <p>Click any picture to make it bigger.</p>
 
-<section id="game" class="alt">
-  <div class="wrap">
-    <div class="head reveal">
-      <span class="k">Featured game</span>
-      <h2>Throw Spear for Eggs <span class="badge">in development</span></h2>
-      <p>A full simulator built on an empty map: train at your bench, throw your spear down a track of nine biomes, hatch the egg you hit, and grow a farm of pets that earns money.</p>
-    </div>
-    <div class="case">
-      <button class="shot hero-shot reveal" data-cap="The lobby: six farms in a row, each with its own bench and spear stall, leaderboards on the side walls and the throw line in front.">
-        <div class="im"><img src="img/g_lobby.jpg" alt="Top view of the game's lobby with six farms, benches and the throw line" loading="lazy"></div>
-        <div class="t"><h4>The lobby</h4><p>Six farms, each with a bench and a spear stall, leaderboards on the side walls and the throw line in front — generated by a build script.</p></div>
-      </button>
-      <ul class="feat">
-        <li class="reveal"><span class="i">🏋️</span><div><b>Training</b><span>Bench press for XP and levels, eight bench tiers.</span></div></li>
-        <li class="reveal"><span class="i">🎯</span><div><b>Throwing</b><span>Power bar, slow wind-up, fast release and a camera that follows the spear.</span></div></li>
-        <li class="reveal"><span class="i">🥚</span><div><b>Hatching</b><span>The egg grows through rarity, size and “1 in N” odds before the reveal.</span></div></li>
-        <li class="reveal"><span class="i">🦖</span><div><b>108 pets</b><span>Twelve per biome, four rarities, Big to Colossal size mutations.</span></div></li>
-        <li class="reveal"><span class="i">⭐</span><div><b>Rebirth</b><span>Start over with permanent money and luck multipliers.</span></div></li>
-        <li class="reveal"><span class="i">💾</span><div><b>Saving &amp; leaderboards</b><span>Progress is saved; top 10 richest and top 10 playtime boards.</span></div></li>
-      </ul>
-    </div>
+  <h3>In my game</h3>
+  <div class="pics">
+    <figure class="full">
+      <button class="pic"><img src="img/g_rebirth.jpg" width="1483" height="745" alt="Game screen with the Rebirth window open"></button>
+      <figcaption>HUD and the Rebirth window.</figcaption>
+    </figure>
+    <figure>
+      <button class="pic"><img src="img/g_petindex.jpg" width="900" height="550" alt="Pet Index window with found pets and black shapes" loading="lazy"></button>
+      <figcaption>Pet Index. Pets you haven't found yet are black shapes.</figcaption>
+    </figure>
+    <figure>
+      <button class="pic"><img src="img/g_shop.jpg" width="752" height="428" alt="Shop window with spear cards" loading="lazy"></button>
+      <figcaption>Spear shop. The price button turns green when you can afford it.</figcaption>
+    </figure>
+  </div>
+
+  <h3>Designs, not built in Studio yet</h3>
+  <div class="pics">
+    <figure>
+      <button class="pic"><img src="img/u_pets.jpg" width="1600" height="900" alt="Pet inventory design" loading="lazy"></button>
+      <figcaption>Pet inventory.</figcaption>
+    </figure>
+    <figure>
+      <button class="pic"><img src="img/u_egg.jpg" width="1600" height="900" alt="Egg shop design" loading="lazy"></button>
+      <figcaption>Egg shop, with the chance of every pet.</figcaption>
+    </figure>
+    <figure>
+      <button class="pic"><img src="img/u_daily.jpg" width="1600" height="900" alt="Daily rewards design" loading="lazy"></button>
+      <figcaption>Daily rewards.</figcaption>
+    </figure>
+    <figure>
+      <button class="pic"><img src="img/u_trade.jpg" width="1600" height="900" alt="Trading window design" loading="lazy"></button>
+      <figcaption>Trading.</figcaption>
+    </figure>
+    <figure>
+      <button class="pic"><img src="img/u_quests.jpg" width="1600" height="900" alt="Quests window design" loading="lazy"></button>
+      <figcaption>Quests.</figcaption>
+    </figure>
+    <figure>
+      <button class="pic"><img src="img/u_hud.jpg" width="1600" height="900" alt="Fighting game HUD design" loading="lazy"></button>
+      <figcaption>Fighting HUD.</figcaption>
+    </figure>
+    <figure>
+      <button class="pic"><img src="img/g_boards.jpg" width="1300" height="754" alt="Two wooden leaderboard boards" loading="lazy"></button>
+      <figcaption>Leaderboard boards for the lobby. The names are made up.</figcaption>
+    </figure>
   </div>
 </section>
 
 <section id="models">
-  <div class="wrap">
-    <div class="head reveal">
-      <span class="k">Blender → game-ready</span>
-      <h2>3D models</h2>
-      <p>Low-poly sets that stay consistent because every model is built by the same script: one shared palette texture, no outlines, real sizes, FBX export and shop icons. Click a picture to enlarge it.</p>
-    </div>
-    <div class="gal">
-      <button class="shot big grow fit reveal" data-cap="108 pets: nine biomes × twelve pets, from Common to Mythic.">
-        <div class="im" style="background:#2b2a40"><img src="img/m_pets_all.jpg" alt="Sheet of 108 low-poly pets" loading="lazy"></div>
-        <div class="t"><h4>108 pets</h4><p>Nine biomes × twelve pets, Common to Mythic. About 440 triangles each.</p></div>
-      </button>
-      <button class="shot top reveal" data-cap="Every pet at its real in-game size, next to a player figure.">
-        <div class="im"><img src="img/m_pets_sizes.jpg" alt="Size chart of the pets next to a player figure" loading="lazy"></div>
-        <div class="t"><h4>Real sizes</h4><p>A bunny at your knee, a T-rex three players tall.</p></div>
-      </button>
-      <button class="shot reveal" data-cap="Walk cycle: legs swing in diagonal pairs. Each kind moves its own way: walk, hop, swim, crawl.">
-        <div class="im"><img src="img/m_pets_rig.jpg" alt="Savanna pets walking" loading="lazy"></div>
-        <div class="t"><h4>Walk cycles</h4><p>Each kind moves its own way: walk, hop, swim, crawl.</p></div>
-      </button>
-      <button class="shot wide strip grow fit reveal" data-cap="Jointed pets caught mid-step: legs, heads, tails and wings each move.">
-        <div class="im" style="background:#343a52"><img src="img/m_pets_walk.jpg" alt="Sixteen pets posed mid-step" loading="lazy"></div>
-        <div class="t"><h4>Built to move</h4><p>Legs, heads, tails and wings are separate joints, so pets walk, graze, lie down and flap.</p></div>
-      </button>
-      <button class="shot fit reveal" data-cap="Eight spear tiers, Stick to Galaxy: slim striped shafts, sharp heads, themed collars.">
-        <div class="im" style="background:#9ba7b5"><img src="img/m_spears.jpg" alt="Eight low-poly spears from Stick to Galaxy" loading="lazy"></div>
-        <div class="t"><h4>8 spears</h4><p>Stick, Stone, Iron, Gold, Crystal, Lava, Candy, Galaxy.</p></div>
-      </button>
-      <button class="shot reveal" data-cap="The spear heads up close.">
-        <div class="im"><img src="img/m_spear_heads.jpg" alt="Close-up of the spear heads" loading="lazy"></div>
-        <div class="t"><h4>Spear heads</h4><p>Faceted blades, shaded base to tip.</p></div>
-      </button>
-      <button class="shot fit reveal" data-cap="Eight bench-press tiers with their barbells.">
-        <div class="im" style="background:#9ba7b5"><img src="img/m_benches.jpg" alt="Eight low-poly bench press models" loading="lazy"></div>
-        <div class="t"><h4>8 benches</h4><p>Wooden planks to a galaxy bench, bar included.</p></div>
-      </button>
-      <button class="shot reveal" data-cap="Sword slash effect: layered slashes, sparks and speed lines.">
-        <div class="im"><img src="img/m_vfx_1.jpg" alt="Green sword slash effect" loading="lazy"></div>
-        <div class="t"><h4>Sword slash VFX</h4><p>Layered slashes, sparks and speed lines.</p></div>
-      </button>
-      <button class="shot wide grow eggs reveal" data-cap="Twelve biome eggs, each themed after its zone.">
-        <div class="im"><img src="img/m_eggs.jpg" alt="Twelve themed low-poly eggs" loading="lazy"></div>
-        <div class="t"><h4>12 biome eggs</h4><p>Forest sprout to lava horns — one per zone.</p></div>
-      </button>
-      <button class="shot reveal" data-cap="The ground slam at the end of the slash combo.">
-        <div class="im"><img src="img/m_vfx_2.jpg" alt="Ground slam energy pillar effect" loading="lazy"></div>
-        <div class="t"><h4>Ground slam</h4><p>Energy pillar, rings and debris.</p></div>
-      </button>
-    </div>
+  <h2>Models work</h2>
+  <p>Low poly, made in Blender, exported as FBX with shop icons.</p>
+  <div class="pics">
+    <figure>
+      <button class="pic"><img src="img/m_pets_all.jpg" width="1500" height="1394" alt="Sheet of 108 low-poly pets" loading="lazy"></button>
+      <figcaption>108 pets, 12 for each of the 9 biomes. About 440 triangles each.</figcaption>
+    </figure>
+    <figure>
+      <button class="pic"><img src="img/m_pets_sizes.jpg" width="1400" height="1625" alt="Size chart of the pets next to a player" loading="lazy"></button>
+      <figcaption>Their real sizes next to a player.</figcaption>
+    </figure>
+    <figure class="full">
+      <button class="pic"><img src="img/m_pets_walk.jpg" width="1500" height="375" alt="Sixteen pets posed mid-step" loading="lazy"></button>
+      <figcaption>Legs, heads, tails and wings are separate parts, so the pets can walk, graze and flap.</figcaption>
+    </figure>
+    <figure>
+      <button class="pic"><img src="img/m_pets_rig.jpg" width="1300" height="569" alt="Savanna pets walking" loading="lazy"></button>
+      <figcaption>Savanna pets.</figcaption>
+    </figure>
+    <figure>
+      <button class="pic"><img src="img/m_pets_moves.jpg" width="1300" height="569" alt="Forest pets in a row" loading="lazy"></button>
+      <figcaption>Forest pets.</figcaption>
+    </figure>
+    <figure>
+      <button class="pic"><img src="img/m_spears.jpg" width="1300" height="794" alt="Eight low-poly spears" loading="lazy"></button>
+      <figcaption>8 spears, from Stick to Galaxy.</figcaption>
+    </figure>
+    <figure>
+      <button class="pic"><img src="img/m_benches.jpg" width="1300" height="787" alt="Eight low-poly bench press models" loading="lazy"></button>
+      <figcaption>8 bench press tiers with their bars.</figcaption>
+    </figure>
+    <figure class="full">
+      <button class="pic"><img src="img/m_spear_heads.jpg" width="1500" height="420" alt="Close-up of the spear heads" loading="lazy"></button>
+      <figcaption>The spear heads up close.</figcaption>
+    </figure>
+    <figure class="full">
+      <button class="pic"><img src="img/m_eggs.jpg" width="1500" height="500" alt="Twelve themed low-poly eggs" loading="lazy"></button>
+      <figcaption>12 eggs, one for each biome.</figcaption>
+    </figure>
   </div>
 </section>
 
-<section id="ui" class="alt">
-  <div class="wrap">
-    <div class="head reveal">
-      <span class="k">Interfaces</span>
-      <h2>Game UI</h2>
-      <p>First, screens from the running game: stats are an icon and a number with nothing behind them, and windows show rewards, bars and one clear button. Below them, design boards for other kinds of games.</p>
-    </div>
-    <div class="gal two">
-      <button class="shot ui reveal" data-cap="HUD and the Rebirth window: what you get, two bars for what you need, one button.">
-        <div class="im"><img src="img/g_rebirth.jpg" alt="Game HUD with the Rebirth window open" loading="lazy"></div>
-        <div class="t"><h4>HUD + Rebirth window</h4><p>Level bar, Strength and Money at the bottom left; the window shows rewards and two progress bars.</p></div>
-      </button>
-      <button class="shot fit reveal" data-cap="Pet Index: all 108 pets, zone by zone. Pets you have not found yet are black shapes.">
-        <div class="im"><img src="img/g_petindex.jpg" alt="Pet Index window with found pets and black silhouettes" loading="lazy"></div>
-        <div class="t"><h4>Pet Index</h4><p>All 108 pets zone by zone — black shapes until you find them.</p></div>
-      </button>
-      <button class="shot fit reveal" data-cap="Shop: item cards with live 3D previews, power and luck, and a price button that turns green when you can afford it.">
-        <div class="im"><img src="img/g_shop.jpg" alt="In-game shop window with spear cards" loading="lazy"></div>
-        <div class="t"><h4>Shop</h4><p>Cards with live 3D previews and price buttons that turn green when you can afford them.</p></div>
-      </button>
-      <button class="shot fit reveal" data-cap="Leaderboard boards for the lobby (design mock-up with made-up names).">
-        <div class="im"><img src="img/g_boards.jpg" alt="Two wooden leaderboard boards: richest and playtime" loading="lazy"></div>
-        <div class="t"><h4>Leaderboards</h4><p>Top 10 richest and top 10 playtime — design mock-up of the boards in the lobby.</p></div>
-      </button>
-    </div>
-    <div class="sub reveal">
-      <h3>Design boards</h3>
-      <p>UI designed for other kinds of games, with icons we drew ourselves. These are designs, not screenshots of a live game, and they only use things Roblox UI can do, so each one can be built in Studio.</p>
-    </div>
-    <div class="gal two">
-      <button class="shot board reveal" data-cap="Pet inventory (design board). Rarity colours, ticks on equipped pets, a detail panel and bulk buttons.">
-        <div class="im"><img src="img/u_pets.jpg" alt="Pet inventory window with rarity cards and a detail panel" loading="lazy"></div>
-        <div class="t"><h4>Pet inventory</h4><p>Rarity colours, ticks on equipped pets, a detail panel and bulk buttons.</p></div>
-      </button>
-      <button class="shot board reveal" data-cap="Egg shop (design board). The egg, its price, and the chance of every pet inside.">
-        <div class="im"><img src="img/u_egg.jpg" alt="Egg window showing the egg, its price and the odds of six pets" loading="lazy"></div>
-        <div class="t"><h4>Egg shop</h4><p>The egg, its price, and the chance of every pet inside.</p></div>
-      </button>
-      <button class="shot board reveal" data-cap="Daily rewards (design board). Seven days in a row; today is lifted and the big chest waits at the end.">
-        <div class="im"><img src="img/u_daily.jpg" alt="Daily rewards window with seven day cards" loading="lazy"></div>
-        <div class="t"><h4>Daily rewards</h4><p>Seven days in a row; today is lifted and the big chest waits at the end.</p></div>
-      </button>
-      <button class="shot board reveal" data-cap="Trading (design board). Both sides next to each other, with ready states and one accept button.">
-        <div class="im"><img src="img/u_trade.jpg" alt="Trade window with two players and their offers" loading="lazy"></div>
-        <div class="t"><h4>Trading</h4><p>Both sides next to each other, with ready states and one accept button.</p></div>
-      </button>
-      <button class="shot board reveal" data-cap="Quests (design board). Progress bars, rewards, and a bonus chest for finishing all four.">
-        <div class="im"><img src="img/u_quests.jpg" alt="Quests window with four quests and progress bars" loading="lazy"></div>
-        <div class="t"><h4>Quests</h4><p>Progress bars, rewards, and a bonus chest for finishing all four.</p></div>
-      </button>
-      <button class="shot board reveal" data-cap="Fighting HUD (design board). A plainer style: health, boss bar, skill keys with cooldowns and a combo counter.">
-        <div class="im"><img src="img/u_hud.jpg" alt="Fighting game HUD with health bars, skill bar and combo counter" loading="lazy"></div>
-        <div class="t"><h4>Fighting HUD</h4><p>A plainer style: health, boss bar, skill keys with cooldowns and a combo counter.</p></div>
-      </button>
-    </div>
+<section id="vfx">
+  <h2>VFX work</h2>
+  <p>Sword effects, made in Blender.</p>
+  <div class="pics">
+    <figure>
+      <video src="img/v_combo.mp4" poster="img/v_combo.jpg" width="854" height="480" autoplay muted loop playsinline preload="metadata" aria-label="Three sword slashes and a ground slam"></video>
+      <figcaption>Three slashes, then a ground slam.</figcaption>
+    </figure>
+    <figure>
+      <video src="img/v_slash.mp4" poster="img/v_slash.jpg" width="854" height="480" autoplay muted loop playsinline preload="metadata" aria-label="One sword slash"></video>
+      <figcaption>A single slash.</figcaption>
+    </figure>
+    <figure>
+      <button class="pic"><img src="img/m_vfx_1.jpg" width="640" height="360" alt="Green sword slash with speed lines" loading="lazy"></button>
+      <figcaption>Slash with sparks and speed lines.</figcaption>
+    </figure>
+    <figure>
+      <button class="pic"><img src="img/m_vfx_2.jpg" width="640" height="360" alt="Ground slam with a pillar of light" loading="lazy"></button>
+      <figcaption>The ground slam.</figcaption>
+    </figure>
   </div>
 </section>
 
-<section id="systems">
-  <div class="wrap">
-    <div class="head reveal">
-      <span class="k">Scripted &amp; play-tested</span>
-      <h2>Systems &amp; kits</h2>
-      <p>Pieces that are already built and working, ready to be adapted to another game.</p>
-    </div>
-    <div class="proj">
-      <div class="p reveal"><div class="ico">🏋️</div><div><h4>Training &amp; levels</h4><p>Lift for XP, level up for Strength, buy better benches. The XP curve is fast at the start and slow at the end.</p><small>Progression</small></div></div>
-      <div class="p reveal"><div class="ico">🎯</div><div><h4>Throw system</h4><p>Power meter, wind-up, flight camera, luck that grows with distance, and a picker to choose which biome to throw to.</p><small>Core loop</small></div></div>
-      <div class="p reveal"><div class="ico">🥚</div><div><h4>Hatch show</h4><p>The egg appears before the spear lands, then grows step by step through rarity, size and odds before the pet is revealed.</p><small>Reward moment</small></div></div>
-      <div class="p reveal"><div class="ico">🐾</div><div><h4>Pets &amp; farms</h4><p>Pets live in your farm and earn money every second; inventory, equip-best, selling, size mutations and a Pet Index.</p><small>Collection</small></div></div>
-      <div class="p reveal"><div class="ico">⭐</div><div><h4>Rebirth</h4><p>Reset your progress for permanent money and luck multipliers; requirements grow with every rebirth.</p><small>Prestige</small></div></div>
-      <div class="p reveal"><div class="ico">💾</div><div><h4>Saving &amp; leaderboards</h4><p>Data saving with retries and a safe shutdown, plus global top-10 boards for money and playtime.</p><small>Data</small></div></div>
-      <div class="p reveal"><div class="ico">⚔️</div><div><h4>Sword combat kit</h4><p>A four-hit click combo and four special moves with full-body animations, slashes, camera shake and damage numbers.</p><small>Combat</small></div></div>
-      <div class="p reveal"><div class="ico">💨</div><div><h4>Movement kit</h4><p>Dash, custom run animations, acceleration and leaning into turns, landing dust and a light camera bob.</p><small>Character feel</small></div></div>
-    </div>
+<section id="scripting">
+  <h2>Scripting work</h2>
+  <p>Luau. All of this is written and play-tested in Studio.</p>
+  <ul class="sys">
+    <li><b>Saving.</b> Retries, one save at a time, and a safe shutdown.</li>
+    <li><b>Leaderboards.</b> Top 10 money and top 10 playtime.</li>
+    <li><b>Training and levels.</b> Lift for XP, 8 benches.</li>
+    <li><b>Throwing.</b> Power bar, wind-up, a camera that follows the spear.</li>
+    <li><b>Hatching.</b> Rarities, size mutations, 1 in N odds.</li>
+    <li><b>Pets and farms.</b> Pets earn money every second. Inventory, selling, pet index.</li>
+    <li><b>Rebirth.</b> Start over with permanent money and luck boosts.</li>
+    <li><b>Shop.</b> Spears and benches. The server checks every purchase.</li>
+    <li><b>Sword combat.</b> 4-hit combo and 4 moves on Z, X, C, V with cooldowns.</li>
+    <li><b>Movement.</b> Dash, run animation, leaning into turns.</li>
+    <li><b>Map builder.</b> The lobby and farms are placed by a script.</li>
+  </ul>
+
+  <figure class="code">
+<pre><i><span class="c">-- One save at a time per player (a second one waits), up to 3 tries.</span></i><i><span class="k">local function</span> <span class="m">saveProfile</span>(player)</i><i>    <span class="k">local</span> p = profiles[player]</i><i>    <span class="k">if not</span> (p <span class="k">and</span> p.canSave <span class="k">and</span> store) <span class="k">then</span></i><i>        <span class="k">return</span> <span class="n">false</span></i><i>    <span class="k">end</span></i><i>    <span class="k">while</span> p.saving <span class="k">do</span></i><i>        <span class="f">task.wait</span>(<span class="n">0.1</span>)</i><i>    <span class="k">end</span></i><i>    p.saving = <span class="n">true</span></i><i>    <span class="k">local</span> ok, err</i><i>    <span class="k">for</span> try = <span class="n">1</span>, <span class="n">3</span> <span class="k">do</span></i><i>        ok, err = <span class="f">pcall</span>(<span class="k">function</span>()</i><i>            store:<span class="m">SetAsync</span>(<span class="s">"User_"</span> .. player.UserId, p.data, { player.UserId })</i><i>        <span class="k">end</span>)</i><i>        <span class="k">if</span> ok <span class="k">then</span></i><i>            <span class="k">break</span></i><i>        <span class="k">end</span></i><i>        <span class="f">task.wait</span>(<span class="n">1.5</span> * try)</i><i>    <span class="k">end</span></i><i>    p.saving = <span class="n">false</span></i><i>    <span class="k">if</span> ok <span class="k">then</span></i><i>        p.savedAt = <span class="f">os.clock</span>()</i><i>    <span class="k">else</span></i><i>        <span class="f">warn</span>(<span class="s">"[Game] save failed for "</span> .. player.Name .. <span class="s">": "</span> .. <span class="f">tostring</span>(err))</i><i>    <span class="k">end</span></i><i>    Board.<span class="m">save</span>(player, p)</i><i>    <span class="k">return</span> ok</i><i><span class="k">end</span></i></pre>
+    <figcaption>From the game's server script: saving a player's progress.</figcaption>
+  </figure>
+
+  <div class="pics">
+    <figure>
+      <button class="pic"><img src="img/g_lobby.jpg" width="1483" height="745" alt="Top view of the lobby with six farms" loading="lazy"></button>
+      <figcaption>The lobby. Six farms, benches, stalls and boards, all placed by the build script.</figcaption>
+    </figure>
+    <figure>
+      <button class="pic"><img src="img/s_throw.jpg" width="1221" height="745" alt="A spear flying down the track with a distance counter" loading="lazy"></button>
+      <figcaption>A throw in flight, with the distance counter and the biome name.</figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="alt">
-  <div class="wrap">
-    <div class="head reveal">
-      <span class="k">How it works</span>
-      <h2>From idea to playable</h2>
-    </div>
-    <div class="steps">
-      <div class="reveal"><h4>Tell us the idea</h4><p>A whole game, one system, a set of models or a UI — a few lines or a reference video is enough.</p></div>
-      <div class="reveal"><h4>We plan it</h4><p>A feature list and a first sample, so you see the style before the full set is made.</p></div>
-      <div class="reveal"><h4>We build &amp; test</h4><p>Everything is play-tested in Studio; numbers are checked with a simulation before they go in.</p></div>
-      <div class="reveal"><h4>You get it</h4><p>The place, scripts and model files — and changes until it feels right.</p></div>
-    </div>
-  </div>
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Want something made? Send me a message on the profile where you found this link.</p>
+  <!-- CONTACT: when there is a Discord / Roblox profile link, add  <p><a href="...">...</a></p>  here -->
 </section>
 
-<section class="contact" id="contact">
-  <div class="wrap reveal">
-    <h2>Have a game in mind?</h2>
-    <p>Tell us what you want built — a full game, a system, models or UI. Send a message on the profile where you found this link.</p>
-    <!-- CONTACT: when there is a Discord / Roblox profile link, add  <div class="cta"><a class="btn" href="...">...</a></div>  here -->
-  </div>
-</section>
+</main>
 
 <footer>
-  <div class="wrap"><span>© 2026 RoDevPro Studio</span><span>Not affiliated with Roblox Corporation.</span></div>
+  <div class="w">RoDevPro Studio, 2026. Not affiliated with Roblox Corporation.</div>
 </footer>
 
-<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Enlarged picture">
-  <button class="x" type="button" aria-label="Close">×</button>
-  <button class="pv" type="button" aria-label="Previous picture">‹</button>
-  <figure><img alt=""><figcaption></figcaption></figure>
-  <button class="nx" type="button" aria-label="Next picture">›</button>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Bigger picture">
+  <img alt="">
+  <p></p>
+  <div>
+    <button type="button" data-go="-1">Previous</button>
+    <button type="button" data-go="1">Next</button>
+    <button type="button" data-go="0">Close</button>
+  </div>
 </div>
 
 <script>
-// sections fade in as they come into view
-const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-}), { rootMargin: '0px 0px -8% 0px' }) : null;
-document.querySelectorAll('.reveal').forEach((el, i) => {
-  el.style.transitionDelay = (i % 3) * 60 + 'ms';
-  io ? io.observe(el) : el.classList.add('in');
-});
-
-// click a picture to enlarge it; arrow keys / buttons go through all pictures, Esc closes
-const shots = [...document.querySelectorAll('.shot')];
+// click a picture to see it bigger; arrow keys go through all pictures, Esc closes
+const pics = [...document.querySelectorAll('.pic')];
 const lb = document.getElementById('lb');
-const lbImg = lb.querySelector('img'), lbCap = lb.querySelector('figcaption');
-let at = 0, opener = null;
+const big = lb.querySelector('img'), cap = lb.querySelector('p');
+let at = 0, from = null;
 function show(i) {
-  at = (i + shots.length) % shots.length;
-  const img = shots[at].querySelector('img');
-  lbImg.src = img.currentSrc || img.src;
-  lbImg.alt = img.alt;
-  lbCap.textContent = shots[at].dataset.cap || '';
+  at = (i + pics.length) % pics.length;
+  const img = pics[at].querySelector('img');
+  big.src = img.src;
+  big.alt = img.alt;
+  cap.textContent = pics[at].parentElement.querySelector('figcaption').textContent;
 }
-function open(i) { opener = shots[i]; show(i); lb.hidden = false; document.body.style.overflow = 'hidden'; lb.querySelector('.x').focus(); }
-function close() { lb.hidden = true; document.body.style.overflow = ''; if (opener) opener.focus(); }
-shots.forEach((s, i) => { s.type = 'button'; s.addEventListener('click', () => open(i)); });
-lb.querySelector('.x').addEventListener('click', close);
-lb.querySelector('.pv').addEventListener('click', () => show(at - 1));
-lb.querySelector('.nx').addEventListener('click', () => show(at + 1));
-lb.addEventListener('click', e => { if (e.target === lb) close(); });
+function shut() { lb.hidden = true; document.body.style.overflow = ''; if (from) from.focus(); }
+pics.forEach((p, i) => {
+  p.type = 'button';
+  p.addEventListener('click', () => { from = p; show(i); lb.hidden = false; document.body.style.overflow = 'hidden'; lb.querySelector('[data-go="0"]').focus(); });
+});
+lb.addEventListener('click', e => {
+  const go = e.target.dataset && e.target.dataset.go;
+  if (e.target === lb || go === '0') shut();
+  else if (go) show(at + Number(go));
+});
 document.addEventListener('keydown', e => {
   if (lb.hidden) return;
-  if (e.key === 'Escape') close();
+  if (e.key === 'Escape') shut();
   else if (e.key === 'ArrowLeft') show(at - 1);
   else if (e.key === 'ArrowRight') show(at + 1);
 });
+// people who turned animations off in their system get the clips paused, with play buttons
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('video').forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
+}
 </script>
 </body>
 </html>
